@@ -1,0 +1,462 @@
+/**
+ * Dense MUN scrapbook map — white field, minimal whitespace.
+ * Tuned from scrawler Pinterest/Paper Archive crawl + browser empty-cell scan
+ * (holes were mostly y>80 bottom band + right edge).
+ * Source pin: https://in.pinterest.com/pin/563018699576073/
+ */
+export const COLLAGE_MODE: "placeholder" | "image" = "image";
+
+export const ASSET_MAP: Record<string, string> = {
+  "camera.png": "camera",
+  "typewriter.png": "typewriter",
+  "trophy.png": "trophy",
+  "globe.png": "globe",
+  "un-patch.png": "UN patch",
+  "crt-work.png": "CRT",
+  "keys-fist.png": "keys",
+  "megaphone-dot.png": "megaphone",
+  "megaphone-pink.png": "pink megaphone",
+  "flower.png": "flower",
+  "can-redbull.png": "redbull",
+  "can-diet.png": "diet",
+  "gavel-hand.png": "gavel hand",
+  "scrap-a.png": "parliament",
+  "scrap-b.png": "halftone",
+  "scrap-c.png": "sticky",
+  "scrap-d.png": "lightbulb",
+  "scrap-e.png": "pink paper",
+  "scrap-f.png": "floral vinyl",
+  "scrap-g.png": "sprite",
+  "y2k-delegate-matte.png": "DELEGATE",
+  "y2k-motion-matte.png": "MOTION PASSED",
+  "y2k-mun-matte.png": "MUN",
+  "y2k-gavel-matte.png": "gavel sticker",
+  "y2k-accord-matte.png": "ACCORD",
+  "y2k-speak-matte.png": "SPEAK UP",
+};
+
+export type Cluster =
+  | "topLeft"
+  | "upperCenter"
+  | "center"
+  | "leftBottom"
+  | "rightCenter"
+  | "farRight";
+
+export type Layer = "bg" | "paper" | "photo" | "sticker";
+
+export type BreakpointLayout = {
+  x: number;
+  y: number;
+  w: number;
+  rotate: number;
+  scale?: number;
+  hidden?: boolean;
+};
+
+export type CollageItem = {
+  id: string;
+  cluster: Cluster;
+  layer: Layer;
+  label: string;
+  src: string;
+  alt: string;
+  caption: string;
+  desktop: BreakpointLayout;
+  tablet: BreakpointLayout;
+  mobile: BreakpointLayout;
+  depth: number;
+  floatDelay: number;
+  /** Extra stack lift on top of layerZ (e.g. camera over stickers). */
+  zOffset?: number;
+  /** Slow continuous spin (vinyl). */
+  spin?: boolean;
+};
+
+export function layerZ(layer: Layer, offset = 0): number {
+  const base = { bg: 4, paper: 14, photo: 24, sticker: 34 }[layer];
+  return base + offset;
+}
+
+export const CLUSTER_TINT: Record<Cluster, string> = {
+  topLeft: "rgba(244, 114, 182, 0.35)",
+  upperCenter: "rgba(251, 191, 36, 0.35)",
+  center: "rgba(167, 139, 250, 0.35)",
+  leftBottom: "rgba(56, 189, 248, 0.35)",
+  rightCenter: "rgba(248, 113, 113, 0.35)",
+  farRight: "rgba(52, 211, 153, 0.35)",
+};
+
+/**
+ * Bigger pieces, closer spacing — neighbors kiss at edges, no big white gaps.
+ * Title still readable through the pile.
+ */
+export const COLLAGE_ITEMS: CollageItem[] = [
+  {
+    id: "un-patch",
+    cluster: "center",
+    layer: "sticker",
+    label: "beads",
+    src: "/collage/un-patch.png",
+    alt: "UN patch",
+    caption: "United Nations energy.",
+    depth: 0.7,
+    floatDelay: 0.2,
+    desktop: { x: 40, y: 24, w: 14, rotate: -10 },
+    tablet: { x: 40, y: 26, w: 14, rotate: -8 },
+    mobile: { x: 62, y: 36, w: 18, rotate: -6 },
+  },
+  {
+    id: "scrap-c",
+    cluster: "upperCenter",
+    layer: "sticker",
+    label: "sticky",
+    src: "/collage/scrap-c.png",
+    alt: "Yellow sticky note",
+    caption: "Don’t forget the motion.",
+    depth: 0.35,
+    floatDelay: 0.4,
+    desktop: { x: 32, y: 14, w: 16, rotate: 12 },
+    tablet: { x: 32, y: 16, w: 16, rotate: 10 },
+    mobile: { x: 70, y: 12, w: 24, rotate: 8 },
+  },
+  {
+    id: "scrap-e",
+    cluster: "upperCenter",
+    layer: "sticker",
+    label: "envelope",
+    src: "/collage/scrap-e.png",
+    alt: "Pink paper",
+    caption: "Seal the deal.",
+    depth: 0.3,
+    floatDelay: 0.55,
+    desktop: { x: 66, y: 14, w: 22, rotate: -12 },
+    tablet: { x: 66, y: 16, w: 22, rotate: -10 },
+    mobile: { x: 78, y: 18, w: 28, rotate: -6, hidden: true },
+  },
+  {
+    id: "scrap-f",
+    cluster: "topLeft",
+    layer: "photo",
+    label: "flora",
+    src: "/collage/scrap-f.png",
+    alt: "Floral vinyl",
+    caption: "Pressed petals.",
+    depth: 0.65,
+    floatDelay: 0.8,
+    spin: true,
+    desktop: { x: 6, y: 12, w: 18, rotate: -8 },
+    tablet: { x: 6, y: 14, w: 18, rotate: -8 },
+    mobile: { x: 12, y: 14, w: 26, rotate: -8 },
+  },
+  {
+    id: "camera",
+    cluster: "upperCenter",
+    layer: "photo",
+    label: "camera",
+    src: "/collage/camera.png",
+    alt: "Pink camera",
+    caption: "Flash on.",
+    depth: 0.55,
+    floatDelay: 0.15,
+    desktop: { x: 22, y: 32, w: 28, rotate: -8 },
+    tablet: { x: 22, y: 34, w: 28, rotate: -8 },
+    mobile: { x: 30, y: 30, w: 46, rotate: -8 },
+  },
+  {
+    id: "globe",
+    cluster: "center",
+    layer: "paper",
+    label: "vinyl",
+    src: "/collage/globe.png",
+    alt: "Globe",
+    caption: "Spin the room.",
+    depth: 0.4,
+    floatDelay: 0.35,
+    desktop: { x: 60, y: 34, w: 16, rotate: 2 },
+    tablet: { x: 60, y: 36, w: 16, rotate: 2 },
+    mobile: { x: 76, y: 68, w: 30, rotate: 0 },
+  },
+  {
+    id: "crt-work",
+    cluster: "rightCenter",
+    layer: "photo",
+    label: "poster",
+    src: "/collage/crt-work.png",
+    alt: "CRT poster",
+    caption: "Hard work.",
+    depth: 0.45,
+    floatDelay: 0.3,
+    desktop: { x: 72, y: 40, w: 18, rotate: 6 },
+    tablet: { x: 72, y: 42, w: 18, rotate: 6 },
+    mobile: { x: 72, y: 52, w: 36, rotate: 6 },
+  },
+  {
+    id: "flower",
+    cluster: "farRight",
+    layer: "photo",
+    label: "flower",
+    src: "/collage/flower.png",
+    alt: "Flower",
+    caption: "Soft power.",
+    depth: 0.7,
+    floatDelay: 0.2,
+    desktop: { x: 92, y: 22, w: 24, rotate: 16 },
+    tablet: { x: 92, y: 24, w: 24, rotate: 14 },
+    mobile: { x: 86, y: 12, w: 34, rotate: 12 },
+  },
+  {
+    id: "typewriter",
+    cluster: "leftBottom",
+    layer: "photo",
+    label: "bowl",
+    src: "/collage/typewriter.png",
+    alt: "Typewriter",
+    caption: "Drafts before the gavel.",
+    depth: 0.4,
+    floatDelay: 0.25,
+    desktop: { x: 0, y: 80, w: 32, rotate: -2 },
+    tablet: { x: 0, y: 80, w: 32, rotate: -2 },
+    mobile: { x: 20, y: 82, w: 52, rotate: -4 },
+  },
+  {
+    id: "can-redbull",
+    cluster: "center",
+    layer: "photo",
+    label: "cherries-a",
+    src: "/collage/can-redbull.png",
+    alt: "Red Bull can",
+    caption: "Energy for debate.",
+    depth: 0.8,
+    floatDelay: 0.1,
+    desktop: { x: 44, y: 62, w: 12, rotate: -6 },
+    tablet: { x: 44, y: 64, w: 12, rotate: -6 },
+    mobile: { x: 40, y: 58, w: 18, rotate: -4, hidden: true },
+  },
+  {
+    id: "can-diet",
+    cluster: "farRight",
+    layer: "photo",
+    label: "cherries-b",
+    src: "/collage/can-diet.png",
+    alt: "Diet Coke can",
+    caption: "Paired accent.",
+    depth: 0.8,
+    floatDelay: 0.2,
+    // swapped with sprite; sized up
+    desktop: { x: 84, y: 76, w: 18, rotate: 8 },
+    tablet: { x: 84, y: 76, w: 18, rotate: 8 },
+    mobile: { x: 56, y: 60, w: 22, rotate: 4, hidden: true },
+  },
+  {
+    id: "trophy",
+    cluster: "farRight",
+    layer: "paper",
+    label: "crossword",
+    src: "/collage/trophy.png",
+    alt: "Trophy",
+    caption: "Best delegate.",
+    depth: 0.45,
+    floatDelay: 0.5,
+    desktop: { x: 86, y: 50, w: 18, rotate: 10 },
+    tablet: { x: 86, y: 52, w: 18, rotate: 10 },
+    mobile: { x: 84, y: 74, w: 28, rotate: 10, hidden: true },
+  },
+  {
+    id: "y2k-motion",
+    cluster: "leftBottom",
+    layer: "sticker",
+    label: "motion",
+    src: "/collage/y2k-motion-matte.png",
+    alt: "Motion Passed sticker",
+    caption: "Motion passed.",
+    depth: 0.75,
+    floatDelay: 0.45,
+    desktop: { x: 30, y: 52, w: 20, rotate: -6 },
+    tablet: { x: 30, y: 54, w: 20, rotate: -6 },
+    mobile: { x: 64, y: 66, w: 32, rotate: -8 },
+  },
+  {
+    id: "y2k-delegate",
+    cluster: "center",
+    layer: "sticker",
+    label: "delegate",
+    src: "/collage/y2k-delegate-matte.png",
+    alt: "Delegate tag sticker",
+    caption: "Badge up.",
+    depth: 0.72,
+    floatDelay: 0.35,
+    desktop: { x: 8, y: 50, w: 18, rotate: -12 },
+    tablet: { x: 8, y: 52, w: 18, rotate: -12 },
+    mobile: { x: 14, y: 50, w: 32, rotate: -10 },
+  },
+  {
+    id: "y2k-mun",
+    cluster: "farRight",
+    layer: "sticker",
+    label: "mun",
+    src: "/collage/y2k-mun-matte.png",
+    alt: "MUN sticker",
+    caption: "Model UN.",
+    depth: 0.78,
+    floatDelay: 0.25,
+    desktop: { x: 82, y: 10, w: 16, rotate: 8 },
+    tablet: { x: 82, y: 12, w: 16, rotate: 6 },
+    mobile: { x: 74, y: 24, w: 26, rotate: 6, hidden: true },
+  },
+  {
+    id: "y2k-gavel",
+    cluster: "rightCenter",
+    layer: "sticker",
+    label: "gavel-sticker",
+    src: "/collage/y2k-gavel-matte.png",
+    alt: "Y2K gavel sticker",
+    caption: "Order in the room.",
+    depth: 0.7,
+    floatDelay: 0.5,
+    desktop: { x: 66, y: 70, w: 18, rotate: 10 },
+    tablet: { x: 66, y: 72, w: 18, rotate: 8 },
+    mobile: { x: 48, y: 84, w: 30, rotate: 8, hidden: true },
+  },
+  {
+    id: "y2k-accord",
+    cluster: "upperCenter",
+    layer: "sticker",
+    label: "accord",
+    src: "/collage/y2k-accord-matte.png",
+    alt: "Accord sticker",
+    caption: "Accord energy.",
+    depth: 0.8,
+    floatDelay: 0.15,
+    desktop: { x: 50, y: 8, w: 14, rotate: -4 },
+    tablet: { x: 50, y: 8, w: 14, rotate: -2 },
+    mobile: { x: 48, y: 10, w: 22, rotate: -2, hidden: true },
+  },
+  {
+    id: "y2k-speak",
+    cluster: "center",
+    layer: "sticker",
+    label: "speak",
+    src: "/collage/y2k-speak-matte.png",
+    alt: "Speak Up sticker",
+    caption: "Speak up.",
+    depth: 0.76,
+    floatDelay: 0.4,
+    desktop: { x: 34, y: 76, w: 20, rotate: 4 },
+    tablet: { x: 34, y: 78, w: 20, rotate: 2 },
+    mobile: { x: 68, y: 76, w: 30, rotate: 4, hidden: true },
+  },
+  {
+    id: "megaphone-pink",
+    cluster: "upperCenter",
+    layer: "sticker",
+    label: "charm",
+    src: "/collage/megaphone-pink.png",
+    alt: "Pink megaphone",
+    caption: "Volume.",
+    depth: 0.6,
+    floatDelay: 0.4,
+    desktop: { x: 16, y: 20, w: 13, rotate: 16 },
+    tablet: { x: 16, y: 22, w: 13, rotate: 14 },
+    mobile: { x: 76, y: 26, w: 24, rotate: 10, hidden: true },
+  },
+  {
+    id: "megaphone-dot",
+    cluster: "center",
+    layer: "sticker",
+    label: "speak-cutout",
+    src: "/collage/megaphone-dot.png",
+    alt: "Megaphone",
+    caption: "Speak up.",
+    depth: 0.85,
+    floatDelay: 0.7,
+    desktop: { x: 5, y: 34, w: 14, rotate: -12 },
+    tablet: { x: 5, y: 36, w: 14, rotate: -12 },
+    mobile: { x: 12, y: 46, w: 30, rotate: -10 },
+  },
+  {
+    id: "keys-fist",
+    cluster: "upperCenter",
+    layer: "sticker",
+    label: "keys",
+    src: "/collage/keys-fist.png",
+    alt: "Keys charm",
+    caption: "Dangle.",
+    depth: 0.75,
+    floatDelay: 0.3,
+    desktop: { x: 16, y: 60, w: 12, rotate: 10 },
+    tablet: { x: 16, y: 62, w: 12, rotate: 10 },
+    mobile: { x: 68, y: 28, w: 24, rotate: 8, hidden: true },
+  },
+  {
+    id: "gavel-hand",
+    cluster: "leftBottom",
+    layer: "photo",
+    label: "gavel",
+    src: "/collage/gavel-hand.png",
+    alt: "Gavel hand",
+    caption: "Order.",
+    depth: 0.5,
+    floatDelay: 0.55,
+    desktop: { x: 22, y: 88, w: 18, rotate: -4 },
+    tablet: { x: 22, y: 88, w: 18, rotate: -4 },
+    mobile: { x: 50, y: 88, w: 30, rotate: -2, hidden: true },
+  },
+  {
+    id: "scrap-a",
+    cluster: "upperCenter",
+    layer: "paper",
+    label: "parliament",
+    src: "/collage/scrap-a.png",
+    alt: "Parliament scrap",
+    caption: "Draft the constitution.",
+    depth: 0.35,
+    floatDelay: 0.4,
+    desktop: { x: 62, y: 6, w: 14, rotate: 6 },
+    tablet: { x: 62, y: 8, w: 14, rotate: 6 },
+    mobile: { x: 58, y: 8, w: 22, rotate: 4, hidden: true },
+  },
+  {
+    id: "scrap-d",
+    cluster: "farRight",
+    layer: "photo",
+    label: "ideas",
+    src: "/collage/scrap-d.png",
+    alt: "Lightbulb figure",
+    caption: "Bright ideas.",
+    depth: 0.5,
+    floatDelay: 0.55,
+    desktop: { x: 96, y: 86, w: 16, rotate: -6 },
+    tablet: { x: 96, y: 86, w: 16, rotate: -6 },
+    mobile: { x: 92, y: 90, w: 28, rotate: -6, hidden: true },
+  },
+  {
+    id: "scrap-b",
+    cluster: "center",
+    layer: "paper",
+    label: "scrap-b",
+    src: "/collage/scrap-b.png",
+    alt: "Halftone scrap",
+    caption: "Archive scrap.",
+    depth: 0.35,
+    floatDelay: 0.4,
+    desktop: { x: 54, y: 88, w: 15, rotate: 8 },
+    tablet: { x: 54, y: 88, w: 15, rotate: 8 },
+    mobile: { x: 76, y: 20, w: 18, rotate: 4, hidden: true },
+  },
+  {
+    id: "scrap-g",
+    cluster: "center",
+    layer: "bg",
+    label: "sprite",
+    src: "/collage/scrap-g.png",
+    alt: "Sprite can scrap",
+    caption: "Behind.",
+    depth: 0.2,
+    floatDelay: 1.2,
+    // swapped with diet coke
+    desktop: { x: 54, y: 64, w: 12, rotate: -12 },
+    tablet: { x: 54, y: 66, w: 12, rotate: -12 },
+    mobile: { x: 58, y: 14, w: 16, rotate: -14, hidden: true },
+  },
+];
