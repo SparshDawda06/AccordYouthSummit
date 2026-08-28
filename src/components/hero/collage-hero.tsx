@@ -102,9 +102,9 @@ export function CollageHero() {
         />
       </svg>
 
-      {/* Title — three equal words, ultra-condensed, max size */}
-      <div className="pointer-events-none absolute inset-0 z-[42] flex items-center justify-center px-2">
-        <h1 className="font-display -translate-y-[2%] scale-y-[1.2] text-center text-[clamp(4.2rem,14vw,10rem)] uppercase leading-[0.82] tracking-[0.02em] text-neutral-900 drop-shadow-[0_1px_0_rgba(255,255,255,0.85)]">
+      {/* Title — condensed lockup over collage */}
+      <div className="pointer-events-none absolute inset-0 z-[42] flex items-center justify-center px-3 md:px-6">
+        <h1 className="font-display scale-y-[1.2] text-center text-[clamp(4.2rem,14vw,10rem)] uppercase leading-[0.82] tracking-[0.02em] text-neutral-900 drop-shadow-[0_1px_0_rgba(255,255,255,0.85)]">
           <span className="block">Accord</span>
           <span className="block whitespace-nowrap">
             Youth&nbsp;Summit
