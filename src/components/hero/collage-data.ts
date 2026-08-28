@@ -88,8 +88,8 @@ export const CLUSTER_TINT: Record<Cluster, string> = {
 };
 
 /**
- * Bigger pieces, closer spacing — neighbors kiss at edges, no big white gaps.
- * Title still readable through the pile.
+ * Desktop/tablet: dense kiss-spread. Mobile: phone-first map — more pieces
+ * visible, smaller heroes, title pocket kept readable.
  */
 export const COLLAGE_ITEMS: CollageItem[] = [
   {
@@ -104,7 +104,7 @@ export const COLLAGE_ITEMS: CollageItem[] = [
     floatDelay: 0.2,
     desktop: { x: 40, y: 24, w: 14, rotate: -10 },
     tablet: { x: 40, y: 26, w: 14, rotate: -8 },
-    mobile: { x: 62, y: 36, w: 18, rotate: -6 },
+    mobile: { x: 82, y: 30, w: 14, rotate: -8 },
   },
   {
     id: "scrap-c",
@@ -118,7 +118,7 @@ export const COLLAGE_ITEMS: CollageItem[] = [
     floatDelay: 0.4,
     desktop: { x: 32, y: 14, w: 16, rotate: 12 },
     tablet: { x: 32, y: 16, w: 16, rotate: 10 },
-    mobile: { x: 70, y: 12, w: 24, rotate: 8 },
+    mobile: { x: 48, y: 12, w: 14, rotate: 10 },
   },
   {
     id: "scrap-e",
@@ -132,7 +132,7 @@ export const COLLAGE_ITEMS: CollageItem[] = [
     floatDelay: 0.55,
     desktop: { x: 66, y: 14, w: 22, rotate: -12 },
     tablet: { x: 66, y: 16, w: 22, rotate: -10 },
-    mobile: { x: 78, y: 18, w: 28, rotate: -6, hidden: true },
+    mobile: { x: 74, y: 18, w: 16, rotate: -8 },
   },
   {
     id: "scrap-f",
@@ -147,7 +147,7 @@ export const COLLAGE_ITEMS: CollageItem[] = [
     spin: true,
     desktop: { x: 6, y: 12, w: 18, rotate: -8 },
     tablet: { x: 6, y: 14, w: 18, rotate: -8 },
-    mobile: { x: 12, y: 14, w: 26, rotate: -8 },
+    mobile: { x: 10, y: 14, w: 20, rotate: -8 },
   },
   {
     id: "camera",
@@ -161,7 +161,7 @@ export const COLLAGE_ITEMS: CollageItem[] = [
     floatDelay: 0.15,
     desktop: { x: 22, y: 32, w: 28, rotate: -8 },
     tablet: { x: 22, y: 34, w: 28, rotate: -8 },
-    mobile: { x: 30, y: 30, w: 46, rotate: -8 },
+    mobile: { x: 18, y: 30, w: 28, rotate: -8 },
   },
   {
     id: "globe",
@@ -175,7 +175,7 @@ export const COLLAGE_ITEMS: CollageItem[] = [
     floatDelay: 0.35,
     desktop: { x: 60, y: 34, w: 16, rotate: 2 },
     tablet: { x: 60, y: 36, w: 16, rotate: 2 },
-    mobile: { x: 76, y: 68, w: 30, rotate: 0 },
+    mobile: { x: 86, y: 44, w: 16, rotate: 2 },
   },
   {
     id: "crt-work",
@@ -189,7 +189,7 @@ export const COLLAGE_ITEMS: CollageItem[] = [
     floatDelay: 0.3,
     desktop: { x: 72, y: 40, w: 18, rotate: 6 },
     tablet: { x: 72, y: 42, w: 18, rotate: 6 },
-    mobile: { x: 72, y: 52, w: 36, rotate: 6 },
+    mobile: { x: 84, y: 60, w: 18, rotate: 6, hidden: true },
   },
   {
     id: "flower",
@@ -203,7 +203,7 @@ export const COLLAGE_ITEMS: CollageItem[] = [
     floatDelay: 0.2,
     desktop: { x: 92, y: 22, w: 24, rotate: 16 },
     tablet: { x: 92, y: 24, w: 24, rotate: 14 },
-    mobile: { x: 86, y: 12, w: 34, rotate: 12 },
+    mobile: { x: 92, y: 12, w: 22, rotate: 12 },
   },
   {
     id: "typewriter",
@@ -217,7 +217,7 @@ export const COLLAGE_ITEMS: CollageItem[] = [
     floatDelay: 0.25,
     desktop: { x: 0, y: 80, w: 32, rotate: -2 },
     tablet: { x: 0, y: 80, w: 32, rotate: -2 },
-    mobile: { x: 20, y: 82, w: 52, rotate: -4 },
+    mobile: { x: 12, y: 86, w: 36, rotate: -3 },
   },
   {
     id: "can-redbull",
@@ -231,7 +231,7 @@ export const COLLAGE_ITEMS: CollageItem[] = [
     floatDelay: 0.1,
     desktop: { x: 44, y: 62, w: 12, rotate: -6 },
     tablet: { x: 44, y: 64, w: 12, rotate: -6 },
-    mobile: { x: 40, y: 58, w: 18, rotate: -4, hidden: true },
+    mobile: { x: 38, y: 72, w: 13, rotate: -6 },
   },
   {
     id: "can-diet",
@@ -246,7 +246,7 @@ export const COLLAGE_ITEMS: CollageItem[] = [
     // swapped with sprite; sized up
     desktop: { x: 84, y: 76, w: 18, rotate: 8 },
     tablet: { x: 84, y: 76, w: 18, rotate: 8 },
-    mobile: { x: 56, y: 60, w: 22, rotate: 4, hidden: true },
+    mobile: { x: 88, y: 80, w: 16, rotate: 8 },
   },
   {
     id: "trophy",
@@ -260,7 +260,7 @@ export const COLLAGE_ITEMS: CollageItem[] = [
     floatDelay: 0.5,
     desktop: { x: 86, y: 50, w: 18, rotate: 10 },
     tablet: { x: 86, y: 52, w: 18, rotate: 10 },
-    mobile: { x: 84, y: 74, w: 28, rotate: 10, hidden: true },
+    mobile: { x: 90, y: 58, w: 16, rotate: 10 },
   },
   {
     id: "y2k-motion",
@@ -274,7 +274,7 @@ export const COLLAGE_ITEMS: CollageItem[] = [
     floatDelay: 0.45,
     desktop: { x: 30, y: 52, w: 20, rotate: -6 },
     tablet: { x: 30, y: 54, w: 20, rotate: -6 },
-    mobile: { x: 64, y: 66, w: 32, rotate: -8 },
+    mobile: { x: 18, y: 64, w: 22, rotate: -6 },
   },
   {
     id: "y2k-delegate",
@@ -288,7 +288,7 @@ export const COLLAGE_ITEMS: CollageItem[] = [
     floatDelay: 0.35,
     desktop: { x: 8, y: 50, w: 18, rotate: -12 },
     tablet: { x: 8, y: 52, w: 18, rotate: -12 },
-    mobile: { x: 14, y: 50, w: 32, rotate: -10 },
+    mobile: { x: 10, y: 52, w: 20, rotate: -10 },
   },
   {
     id: "y2k-mun",
@@ -302,7 +302,7 @@ export const COLLAGE_ITEMS: CollageItem[] = [
     floatDelay: 0.25,
     desktop: { x: 82, y: 10, w: 16, rotate: 8 },
     tablet: { x: 82, y: 12, w: 16, rotate: 6 },
-    mobile: { x: 74, y: 24, w: 26, rotate: 6, hidden: true },
+    mobile: { x: 68, y: 10, w: 16, rotate: 6 },
   },
   {
     id: "y2k-gavel",
@@ -316,7 +316,7 @@ export const COLLAGE_ITEMS: CollageItem[] = [
     floatDelay: 0.5,
     desktop: { x: 66, y: 70, w: 18, rotate: 10 },
     tablet: { x: 66, y: 72, w: 18, rotate: 8 },
-    mobile: { x: 48, y: 84, w: 30, rotate: 8, hidden: true },
+    mobile: { x: 62, y: 86, w: 18, rotate: 8 },
   },
   {
     id: "y2k-accord",
@@ -330,7 +330,7 @@ export const COLLAGE_ITEMS: CollageItem[] = [
     floatDelay: 0.15,
     desktop: { x: 50, y: 8, w: 14, rotate: -4 },
     tablet: { x: 50, y: 8, w: 14, rotate: -2 },
-    mobile: { x: 48, y: 10, w: 22, rotate: -2, hidden: true },
+    mobile: { x: 42, y: 8, w: 14, rotate: -2 },
   },
   {
     id: "y2k-speak",
@@ -344,7 +344,7 @@ export const COLLAGE_ITEMS: CollageItem[] = [
     floatDelay: 0.4,
     desktop: { x: 34, y: 76, w: 20, rotate: 4 },
     tablet: { x: 34, y: 78, w: 20, rotate: 2 },
-    mobile: { x: 68, y: 76, w: 30, rotate: 4, hidden: true },
+    mobile: { x: 50, y: 80, w: 22, rotate: 4 },
   },
   {
     id: "megaphone-pink",
@@ -358,7 +358,7 @@ export const COLLAGE_ITEMS: CollageItem[] = [
     floatDelay: 0.4,
     desktop: { x: 16, y: 20, w: 13, rotate: 16 },
     tablet: { x: 16, y: 22, w: 13, rotate: 14 },
-    mobile: { x: 76, y: 26, w: 24, rotate: 10, hidden: true },
+    mobile: { x: 26, y: 16, w: 12, rotate: 14 },
   },
   {
     id: "megaphone-dot",
@@ -372,7 +372,7 @@ export const COLLAGE_ITEMS: CollageItem[] = [
     floatDelay: 0.7,
     desktop: { x: 5, y: 34, w: 14, rotate: -12 },
     tablet: { x: 5, y: 36, w: 14, rotate: -12 },
-    mobile: { x: 12, y: 46, w: 30, rotate: -10 },
+    mobile: { x: 6, y: 40, w: 16, rotate: -12 },
   },
   {
     id: "keys-fist",
@@ -386,7 +386,7 @@ export const COLLAGE_ITEMS: CollageItem[] = [
     floatDelay: 0.3,
     desktop: { x: 16, y: 60, w: 12, rotate: 10 },
     tablet: { x: 16, y: 62, w: 12, rotate: 10 },
-    mobile: { x: 68, y: 28, w: 24, rotate: 8, hidden: true },
+    mobile: { x: 68, y: 28, w: 14, rotate: 8, hidden: true },
   },
   {
     id: "gavel-hand",
@@ -400,7 +400,7 @@ export const COLLAGE_ITEMS: CollageItem[] = [
     floatDelay: 0.55,
     desktop: { x: 22, y: 88, w: 18, rotate: -4 },
     tablet: { x: 22, y: 88, w: 18, rotate: -4 },
-    mobile: { x: 50, y: 88, w: 30, rotate: -2, hidden: true },
+    mobile: { x: 30, y: 94, w: 16, rotate: -2 },
   },
   {
     id: "scrap-a",
@@ -414,7 +414,7 @@ export const COLLAGE_ITEMS: CollageItem[] = [
     floatDelay: 0.4,
     desktop: { x: 62, y: 6, w: 14, rotate: 6 },
     tablet: { x: 62, y: 8, w: 14, rotate: 6 },
-    mobile: { x: 58, y: 8, w: 22, rotate: 4, hidden: true },
+    mobile: { x: 58, y: 8, w: 14, rotate: 4, hidden: true },
   },
   {
     id: "scrap-d",
@@ -428,7 +428,7 @@ export const COLLAGE_ITEMS: CollageItem[] = [
     floatDelay: 0.55,
     desktop: { x: 96, y: 86, w: 16, rotate: -6 },
     tablet: { x: 96, y: 86, w: 16, rotate: -6 },
-    mobile: { x: 92, y: 90, w: 28, rotate: -6, hidden: true },
+    mobile: { x: 96, y: 92, w: 18, rotate: -6 },
   },
   {
     id: "scrap-b",
@@ -442,7 +442,7 @@ export const COLLAGE_ITEMS: CollageItem[] = [
     floatDelay: 0.4,
     desktop: { x: 54, y: 88, w: 15, rotate: 8 },
     tablet: { x: 54, y: 88, w: 15, rotate: 8 },
-    mobile: { x: 76, y: 20, w: 18, rotate: 4, hidden: true },
+    mobile: { x: 76, y: 20, w: 14, rotate: 4, hidden: true },
   },
   {
     id: "scrap-g",
@@ -457,6 +457,6 @@ export const COLLAGE_ITEMS: CollageItem[] = [
     // swapped with diet coke
     desktop: { x: 54, y: 64, w: 12, rotate: -12 },
     tablet: { x: 54, y: 66, w: 12, rotate: -12 },
-    mobile: { x: 58, y: 14, w: 16, rotate: -14, hidden: true },
+    mobile: { x: 36, y: 68, w: 12, rotate: -10 },
   },
 ];

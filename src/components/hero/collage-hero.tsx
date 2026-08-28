@@ -77,7 +77,7 @@ export function CollageHero() {
     >
       {/* Coral string + dual bows — Paper Archive upper third */}
       <svg
-        className="pointer-events-none absolute inset-x-0 top-8 z-[36] h-28 w-full opacity-90 md:top-10"
+        className="pointer-events-none absolute inset-x-0 top-12 z-[36] h-24 w-full opacity-90 md:top-10 md:h-28"
         viewBox="0 0 1200 140"
         fill="none"
         aria-hidden
@@ -102,9 +102,9 @@ export function CollageHero() {
         />
       </svg>
 
-      {/* Title — condensed lockup over collage */}
-      <div className="pointer-events-none absolute inset-0 z-[42] flex items-center justify-center px-3 md:px-6">
-        <h1 className="font-display scale-y-[1.2] text-center text-[clamp(4.2rem,14vw,10rem)] uppercase leading-[0.82] tracking-[0.02em] text-neutral-900 drop-shadow-[0_1px_0_rgba(255,255,255,0.85)]">
+      {/* Title — condensed lockup; smaller on phone so Youth Summit fits */}
+      <div className="pointer-events-none absolute inset-0 z-[42] flex items-center justify-center px-3 pt-10 md:px-6 md:pt-0">
+        <h1 className="font-display scale-y-[1.15] text-center text-[clamp(2.75rem,13vw,10rem)] uppercase leading-[0.82] tracking-[0.02em] text-neutral-900 drop-shadow-[0_1px_0_rgba(255,255,255,0.85)] md:scale-y-[1.2] md:text-[clamp(4.2rem,14vw,10rem)]">
           <span className="block">Accord</span>
           <span className="block whitespace-nowrap">
             Youth&nbsp;Summit
