@@ -1,36 +1,27 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Accord Youth Summit
 
-## Getting Started
+Website for Accord Youth Summit, a Model United Nations conference. It is a single page built with Next.js, React and Tailwind CSS: a navigation bar, an animated collage (tap or click a piece to see its caption) and a registration section. Registration is not open yet; the button is disabled.
 
-First, run the development server:
+## Run it
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Other commands: `npm run build`, `npm start` (serves a build) and `npm run lint`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Where things are
 
-## Learn More
+- `src/app/` - page, layout and global styles
+- `src/components/` - navigation, registration section and collage
+- `src/components/hero/collage-data.ts` - collage pieces, captions and positions
+- `public/collage/` - collage images
 
-To learn more about Next.js, take a look at the following resources:
+## What is not tested
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- There is no test script and no automated test of the page.
+- `node scripts/check-collage-data.mjs` checks the collage data. It currently fails: it expects at least 5 pieces hidden on phones, and there are 4.
+- After the December 2026 package updates, only the lock file and `package.json` were changed. Nothing was installed, built, linted or run with the new versions.
