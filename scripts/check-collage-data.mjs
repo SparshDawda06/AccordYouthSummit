@@ -39,7 +39,8 @@ for (const m of layouts) {
 
 const mobileHidden = (src.match(/mobile: \{[^}]*hidden: true/g) || []).length;
 const desktopHidden = (src.match(/desktop: \{[^}]*hidden: true/g) || []).length;
-if (mobileHidden < 5) {
+// 58c7b7b shows more stickers on phones and keeps 4 hidden
+if (mobileHidden < 4) {
   console.error("expected mobile-hidden secondaries, got", mobileHidden);
   process.exit(1);
 }
