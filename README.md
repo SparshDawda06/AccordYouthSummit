@@ -23,5 +23,5 @@ Other commands: `npm run build`, `npm start` (serves a build) and `npm run lint`
 ## What is not tested
 
 - There is no test script and no automated test of the page.
-- `node scripts/check-collage-data.mjs` checks the collage data. It currently fails: it expects at least 5 pieces hidden on phones, and there are 4.
-- After the December 2026 package updates, only the lock file and `package.json` were changed. Nothing was installed, built, linted or run with the new versions.
+- `node scripts/check-collage-data.mjs` checks only the collage data, not the page. It passes.
+- After the December 2026 package updates, the site was installed, linted and built, and compared with the old version in Chromium at phone, tablet and desktop sizes. Safari and Firefox were not tried.
